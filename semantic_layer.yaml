@@ -1,0 +1,44 @@
+version: "1.0"
+domain: "Real Estate B2B Marketplace (99acres-style)"
+owner: "Data Engineering & Business Analytics"
+
+metrics:
+  credit_utilization_pct:
+    label: "Credit Utilization Rate (%)"
+    formula: "(credits_used / NULLIF(credits_allocated, 0)) * 100"
+    entity_grain: "Client / Subscription"
+    high_burn_threshold: 80.0
+    low_adoption_threshold: 35.0
+    business_meaning: "Measures how aggressively a broker or builder consumes paid listing/boost credits within the active subscription cycle."
+
+  lead_to_listing_ratio:
+    label: "Lead-to-Listing Ratio"
+    formula: "buyer_leads / NULLIF(listings_live, 0)"
+    entity_grain: "Client / Monthly"
+    healthy_benchmark: 6.0
+    business_meaning: "Core marketplace ROI metric: average buyer inquiries generated per active property listing."
+
+  lead_ratio_mom_pct:
+    label: "Lead Yield MoM Change (%)"
+    formula: "((curr_month_ratio - prev_month_ratio) / NULLIF(prev_month_ratio, 0)) * 100"
+    entity_grain: "Client"
+    decline_alert_threshold: -15.0
+    business_meaning: "Month-over-month momentum in listing efficiency. Sharp declines paired with high credit burn indicate ROI erosion and churn risk."
+
+  churn_risk_flag:
+    label: "ROI-Driven Churn Risk Flag"
+    formula: "credit_utilization_pct >= 80 AND lead_ratio_mom_pct <= -15"
+    entity_grain: "Client"
+    business_meaning: "Identifies high-spend clients burning through credits rapidly while receiving diminishing buyer leads per listing."
+
+  upsell_ready_flag:
+    label: "Monetization Upsell Readiness Flag"
+    formula: "credit_utilization_pct >= 80 AND lead_ratio_mom_pct >= 5 AND curr_lead_to_listing_ratio >= 6.0"
+    entity_grain: "Client"
+    business_meaning: "Identifies power accounts generating strong ROI and nearing credit exhaustion—prime targets for Super Boost or Titanium tier expansion."
+
+  mrr_inr:
+    label: "Monthly Recurring Revenue (INR)"
+    formula: "SUM(subscriptions.mrr_inr) WHERE status = 'Active'"
+    entity_grain: "Client / Sales Owner / City"
+    business_meaning: "Active monthly subscription revenue attributable to an account, sales owner, or region."

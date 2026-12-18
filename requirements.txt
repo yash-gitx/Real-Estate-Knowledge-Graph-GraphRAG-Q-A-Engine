@@ -1,0 +1,9 @@
+streamlit>=1.40.0
+pandas>=2.2.0
+numpy>=1.26.0
+networkx>=3.3
+pyvis>=0.3.2
+plotly>=5.24.0
+pyyaml>=6.0.2
+google-genai>=1.0.0
+python-dotenv>=1.0.1
